@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrimeWatch India</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>CrimeWatch India</h1>
+      <span>NCRB Data Analytics Dashboard (2001–2012)</span>
+    </div>
+    <div class="filters">
+      <select id="yearFilter" onchange="loadAll()">
+        <option value="2012">2012</option>
+        <option value="2011">2011</option>
+        <option value="2010">2010</option>
+        <option value="2009">2009</option>
+        <option value="2008">2008</option>
+        <option value="2007">2007</option>
+        <option value="2006">2006</option>
+        <option value="2005">2005</option>
+        <option value="2004">2004</option>
+        <option value="2003">2003</option>
+        <option value="2002">2002</option>
+        <option value="2001">2001</option>
+      </select>
+      <select id="crimeFilter" onchange="loadBarChart()">
+        <option value="total_ipc">All Crimes</option>
+        <option value="murder">Murder</option>
+        <option value="rape">Rape</option>
+        <option value="robbery">Robbery</option>
+        <option value="dacoity">Dacoity</option>
+        <option value="theft">Theft</option>
+        <option value="burglary">Burglary</option>
+        <option value="dowry_deaths">Dowry Deaths</option>
+        <option value="crimes_against_women">Crimes Against Women</option>
+        <option value="property_crimes">Property Crimes</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Metric Cards -->
+  <section class="metrics">
+    <div class="card metric">
+      <p class="label">Total IPC Cases</p>
+      <h2 id="totalCases">—</h2>
+    </div>
+    <div class="card metric">
+      <p class="label">Total Murders</p>
+      <h2 id="totalMurder">—</h2>
+    </div>
+    <div class="card metric">
+      <p class="label">Crimes Against Women</p>
+      <h2 id="totalWomen">—</h2>
+    </div>
+    <div class="card metric">
+      <p class="label">Highest Crime State</p>
+      <h2 id="highestState">—</h2>
+    </div>
+  </section>
+
+  <!-- Charts Row 1 -->
+  <section class="charts">
+    <div class="card chart-card">
+      <h3>Top States by Crime Type</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="card chart-card">
+      <h3>Crime Category Breakdown</h3>
+      <canvas id="donutChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Charts Row 2 -->
+  <section class="charts">
+    <div class="card chart-card wide">
+      <h3>Year-wise Crime Trend (2001–2012)</h3>
+      <div class="trend-filters">
+        <label><input type="checkbox" id="chkTotal"  checked onchange="loadTrend()"> Total IPC</label>
+        <label><input type="checkbox" id="chkMurder" checked onchange="loadTrend()"> Murder</label>
+        <label><input type="checkbox" id="chkRape"         onchange="loadTrend()"> Rape</label>
+        <label><input type="checkbox" id="chkWomen"        onchange="loadTrend()"> Crimes Against Women</label>
+        <label><input type="checkbox" id="chkProperty"     onchange="loadTrend()"> Property Crimes</label>
+      </div>
+      <canvas id="trendChart"></canvas>
+    </div>
+  </section>
+
+  <script src="charts.js"></script>
+</body>
+</html>
